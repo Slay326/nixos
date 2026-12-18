@@ -50,7 +50,6 @@ in {
       target = "/mnt/dev";
       #fsType = "9p";
       #options = ["trans=virtio" "cache=loose"];
-      securityModel = "mapped-file";
     };
   };
 }

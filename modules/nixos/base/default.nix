@@ -72,9 +72,14 @@ in {
         backupFileExtension = "backup";
         backupCommand = "${hmBackupCommand}";
         # Beispiel: plasma-manager global mitgeben
-        sharedModules = [
-          inputs.plasma-manager.homeModules.plasma-manager
-        ];
+        sharedModules =
+          [
+            inputs.plasma-manager.homeModules.plasma-manager
+          ]
+          # Desktop hosts receive this module through Stylix' automatic
+          # integration. Other hosts still need its option definitions because
+          # the shared Home profile declares Stylix targets.
+          ++ lib.optional (!config.slay.stylix.enable) inputs.stylix.homeModules.stylix;
         extraSpecialArgs = {
           inherit inputs outputs systemConfig;
           extraConfig = cfgHome.extraConfig;
