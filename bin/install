@@ -20,4 +20,6 @@ print "==> Formatting Code"
 alejandra .
 
 print "==> Rebuilding NixOS"
-sudo nixos-rebuild switch --upgrade --verbose --flake ".#$host" "$@"
+# Flake inputs are pinned by flake.lock. `--upgrade` only updates the legacy
+# root channel and does not update this flake.
+sudo nixos-rebuild switch --verbose --flake ".#$host" "$@"
