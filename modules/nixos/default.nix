@@ -22,6 +22,7 @@
     ./openssh
     ./optimization
     ./plasma
+    ./secure-boot
     ./stylix
     ./system-packages
     ./users

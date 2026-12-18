@@ -40,6 +40,11 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    lanzaboote = {
+      url = "github:nix-community/lanzaboote/v1.2.0";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     # Home manager
     home-manager = {
       url = "github:nix-community/home-manager/master";
@@ -271,7 +276,6 @@
     // {
       nixosConfigurations = {
         nb-6462 = mkSystem ./systems/test/configuration.nix;
-        install-iso = mkSystem ./systems/install-iso/configuration.nix;
         test = mkSystem ./systems/test/configuration.nix;
         vm-desktop = mkSystem ./systems/vm-desktop/configuration.nix;
         quartz-nix = mkSystem ./systems/quartz/configuration.nix;

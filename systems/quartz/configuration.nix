@@ -44,16 +44,14 @@ in {
   security.sudo.wheelNeedsPassword = false;
   home-manager.backupFileExtension = "backup";
 
-  # Bootloader.
+  # Phase A: use systemd-boot before enabling Lanzaboote in Phase B.
   slay.bootloader = {
     enable = true;
-    flavor = "grub";
-    grub = {
-      useOSProber = true;
-      timeout = 10;
-      timeoutStyle = "menu";
-    };
+    flavor = "systemd-boot";
   };
+  slay.secure-boot.installTools = true;
+  # Enable only after the first successful systemd-boot boot and manual key creation.
+  slay.secure-boot.enable = false;
 
   # Use latest kernel.
   boot.kernelPackages = pkgs.linuxPackages_latest;

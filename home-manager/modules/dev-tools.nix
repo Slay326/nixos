@@ -72,9 +72,10 @@ in {
     # Misc
     hyperfine
     glow
+    efibootmgr
     gitlab-ci-local
+    gh
     tokei
-    sbctl
     difftastic
     terraform
     opentofu
@@ -83,7 +84,6 @@ in {
     sops
     xclip
     yt-dlp
-    mitmproxy
   ];
 
   programs.zsh.initContent = ''

@@ -11,7 +11,27 @@ let
     neofetch = "fastfetch";
     qt-automotive = "nix develop $HOME/nixos#qt-automotive";
     devCLion = "nix develop -c bash -lc 'setsid -f clion >/dev/null 2>&1'";
-    winboot = "sudo grub-reboot 'Windows Boot Manager (on /dev/nvme0n1p1)' && sudo systemctl reboot";
+    # Windows uses a separate ESP, so systemd-boot cannot discover it as an
+    # auto-windows entry. UEFI BootNext preserves the same one-shot semantics.
+    winboot = ''
+      entry="$(
+        sudo efibootmgr | awk '
+          /^Boot[[:xdigit:]]{4}\*? Windows Boot Manager([[:space:]]|$)/ {
+            id = $1
+            sub(/^Boot/, "", id)
+            sub(/\*$/, "", id)
+            count++
+          }
+          END {
+            if (count != 1) {
+              print "expected exactly one Windows Boot Manager entry" > "/dev/stderr"
+              exit 1
+            }
+            print id
+          }
+        '
+      )" && sudo efibootmgr -n "$entry" && sudo systemctl reboot
+    '';
   };
 in
   {pkgs, ...}: {
