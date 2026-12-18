@@ -43,12 +43,12 @@
                   "applications:org.wezfurlong.wezterm.desktop"
                   "applications:brave-browser.desktop"
                   "applications:clion.desktop"
-                  "applications:idea.desktop"
+                  "applications:intellij-idea.desktop"
                   "applications:rider.desktop"
                   "applications:firefox.desktop"
                   "applications:vesktop.desktop"
                   "applications:spotify.desktop"
-                  "applications:obsidian.desktop"
+                  "applications:md.obsidian.Obsidian.desktop"
                 ]
                 ++ extraConfig.additionalPinnedApps;
             };

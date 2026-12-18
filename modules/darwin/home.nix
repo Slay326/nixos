@@ -146,29 +146,6 @@ in {
     git.enable = true;
   };
 
-  programs.chromium = {
-    enable = true;
-    package = pkgs.brave.override {
-      commandLineArgs = args;
-    };
-    extensions = [
-      # Bypass Paywalls Chrome Clean
-      {
-        id = "lkbebcjgcmobigpeffafkodonchffocl";
-        #updateUrl = "https://gitlab.com/magnolia1234/bypass-paywalls-chrome-clean/-/raw/master/updates.xml";
-      }
-      # AdNauseam
-      {
-        id = "dkoaabhijcomjinndlgbmfnmnjnmdeeb";
-        #updateUrl = "https://rednoise.org/adnauseam/updates.xml";
-      }
-      # Bitwarden
-      {
-        id = "nngceckbapebfimnlniiiahkandclblb";
-      }
-    ];
-  };
-
   programs.wezterm = {
     enable = true;
     enableZshIntegration = true;

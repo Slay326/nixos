@@ -42,28 +42,19 @@ in {
   };
   stylix.targets.firefox.profileNames = ["default"];
 
-  # Chromium (bei dir: Brave als chromium package)
   programs.chromium = {
     enable = true;
-    package = pkgs.brave.override {
-      commandLineArgs = args;
-    };
-
+    package = pkgs.brave.override { commandLineArgs = args; };
     extensions = [
-      # Bypass Paywalls Chrome Clean
       {
         id = "lkbebcjgcmobigpeffafkodonchffocl";
         updateUrl = "https://gitlab.com/magnolia1234/bypass-paywalls-chrome-clean/-/raw/master/updates.xml";
       }
-      # AdNauseam
       {
         id = "dkoaabhijcomjinndlgbmfnmnjnmdeeb";
         updateUrl = "https://rednoise.org/adnauseam/updates.xml";
       }
-      # Bitwarden
-      {
-        id = "nngceckbapebfimnlniiiahkandclblb";
-      }
+      { id = "nngceckbapebfimnlniiiahkandclblb"; }
     ];
   };
 }
